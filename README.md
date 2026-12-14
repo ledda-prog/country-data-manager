@@ -1,6 +1,8 @@
 # Country Data Manager | Gestión de países
 
-**Python · Tkinter · CSV · unittest**
+**Python · Tkinter · CSV · unittest · GitHub Actions**
+
+![Interfaz real filtrando los países de América](docs/screenshots/gestion-paises.png)
 
 Aplicación académica de escritorio y consola para explorar y mantener datos geográficos.
 
@@ -37,13 +39,13 @@ El archivo CSV tiene los encabezados `nombre,poblacion,superficie,continente`. E
 
 ## Requisitos
 
-- Python 3.x instalado.
+- Python 3.10 o posterior instalado.
 - Para la interfaz gráfica, una instalación de Python que incluya Tkinter y un entorno capaz de abrir ventanas.
 - No se requieren paquetes externos: se utilizan módulos de la biblioteca estándar de Python.
 
 ## Instrucciones de uso
 
-1. Descargá el repositorio y ubicá `paises.py` y `paises.csv` en la misma carpeta.
+1. Cloná `https://github.com/ledda-prog/tpi_progamacion.git` o descargá el repositorio. `paises.py` y `paises.csv` se mantienen en la raíz.
 2. Abrí una terminal en esa carpeta.
 3. Para iniciar el menú de consola, ejecutá:
 
@@ -87,7 +89,9 @@ Desde la raíz del proyecto:
 python -m unittest discover -s tests -v
 ```
 
-Las pruebas cubren búsquedas, filtros, ordenamiento, validación, estadísticas y persistencia en archivos temporales.
+Las 16 pruebas cubren búsquedas, filtros, ordenamiento, validación, estadísticas, persistencia, protección frente a cambios externos y fallos de escritura, consola e interfaz gráfica. La prueba gráfica requiere Tkinter y una pantalla; en Linux CI se ejecuta con `xvfb-run`.
+
+[Arquitectura y organización](docs/ARQUITECTURA.md) · [Validación y captura](docs/VALIDACION.md) · [Cambios](CHANGELOG.md)
 
 ## Historial académico
 

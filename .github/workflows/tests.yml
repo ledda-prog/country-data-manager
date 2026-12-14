@@ -1,7 +1,10 @@
 name: Python tests
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+concurrency:
+  group: python-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -13,4 +16,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: python -m unittest discover -s tests -v
+      - name: Instalar pantalla virtual y Tkinter
+        run: sudo apt-get update && sudo apt-get install -y xvfb python3-tk
+      - name: Pruebas de dominio, CLI y GUI real
+        run: xvfb-run -a python -m unittest discover -s tests -v
+      - name: Validar sintaxis
+        run: python -m compileall -q paises.py tests
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publicar fuente verificada una sola vez
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            echo "La versión v1.0.0 ya existe; se conserva sin cambios."
+          else
+            gh release create v1.0.0 --target "$GITHUB_SHA" --title "Country Data Manager v1.0.0" --notes-file docs/RELEASE-v1.0.0.md
+          fi
