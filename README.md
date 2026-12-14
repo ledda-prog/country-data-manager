@@ -1,4 +1,8 @@
-# Gestión de datos de países en Python
+# Country Data Manager | Gestión de países
+
+**Python · Tkinter · CSV · unittest**
+
+Aplicación académica de escritorio y consola para explorar y mantener datos geográficos.
 
 Trabajo Práctico Integrador de **Programación 1** para la Tecnicatura Universitaria en Programación de la Universidad Tecnológica Nacional (UTN).
 
@@ -74,6 +78,20 @@ Países encontrados: 2
 En la ventana gráfica, escribí `america` en el campo **Continente** y presioná **Aplicar**. Con el conjunto de datos utilizado en la demostración, la tabla muestra 35 países de América. Para usar filtros de población o superficie, ingresá los límites que necesites; los campos vacíos no restringen la búsqueda.
 
 Los resultados pueden cambiar si se agregan o actualizan registros del CSV.
+
+## Pruebas automatizadas
+
+Desde la raíz del proyecto:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Las pruebas cubren búsquedas, filtros, ordenamiento, validación, estadísticas y persistencia en archivos temporales.
+
+## Historial académico
+
+La rama [entrega-academica](../../tree/entrega-academica) conserva el estado del repositorio previo a las mejoras de portfolio. Las pruebas y documentación añadidas posteriormente no forman parte de la entrega original.
 
 ## Video demostrativo
 
