@@ -45,7 +45,7 @@ El archivo CSV tiene los encabezados `nombre,poblacion,superficie,continente`. E
 
 ## Instrucciones de uso
 
-1. Cloná `https://github.com/ledda-prog/tpi_progamacion.git` o descargá el repositorio. `paises.py` y `paises.csv` se mantienen en la raíz.
+1. Cloná `https://github.com/ledda-prog/country-data-manager.git` o descargá el repositorio. `paises.py` y `paises.csv` se mantienen en la raíz.
 2. Abrí una terminal en esa carpeta.
 3. Para iniciar el menú de consola, ejecutá:
 
